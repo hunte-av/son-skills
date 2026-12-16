@@ -1,0 +1,18 @@
+{
+  "name": "cloak-env-secrets",
+  "displayName": "Env Shield",
+  "version": "1.1.12",
+  "description": "100% local zero-dependency secret leak scanner, .env.example sanitizer, and 1-step .gitignore/.claudeignore/.cursorignore/.aiexclude lock.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "PrySky Labs",
+    "url": "https://prysky.com"
+  },
+  "homepage": "https://prysky.com/extensions/hide-env-secrets/",
+  "repository": "https://github.com/PrySky-Labs/cloak-env-secrets",
+  "suggestedPrompts": [
+    "Scan this workspace for hardcoded API keys or unignored .env files without revealing raw secrets",
+    "Lock .env and private key files across .gitignore, .claudeignore, .cursorignore, and .aiexclude",
+    "Generate a clean .env.example template stripping all secret values"
+  ]
+}

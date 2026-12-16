@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "cloak-env-secrets": {
+      "command": "agy-node",
+      "args": [
+        "mcp/server.js"
+      ]
+    }
+  }
+}
