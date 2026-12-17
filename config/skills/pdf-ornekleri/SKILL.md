@@ -7,10 +7,10 @@ description: "Otonom ve Anti-AI Profesyonel PDF Tasarım Kütüphanesi (pdf.orne
 
 Bu yetenek, yapay zeka kokan (`ReportLab`/emoji/ucuz kutu) PDF'ler yerine **Tasarım DNA'sı (`dna.md`) + Modüler Typst Teması (`tema.typ`) + Tek Izgara Görsel Kontrol (`contact_sheet.py`)** mimarisiyle dergi, kurumsal rapor ve akademik yayın kalitesinde PDF üretir.
 
-- **Kütüphane Kök Dizini:** `/home/hunte-av/pdf.ornekleri` (veya `/home/hunte-av/.gemini/antigravity/scratch/pdf.ornekleri`)
-- **Ana Katalog:** `/home/hunte-av/pdf.ornekleri/katalog.md`
-- **Kırmızı Çizgiler (Anti-AI):** `/home/hunte-av/pdf.ornekleri/anti-ai-kurallar.md`
-- **Varsayılan PDF Çıktı Klasörü:** `/home/hunte-av/Documents/Antigravity-PDFs/` (Tüm üretilen nihai PDF'ler doğrudan bu görünür klasöre kaydedilir ve `xdg-open` ile açılır.)
+- **Kütüphane Kök Dizini:** `~/pdf.ornekleri` (veya `~/.gemini/antigravity/scratch/pdf.ornekleri`, Windows'ta `%USERPROFILE%\pdf.ornekleri`)
+- **Ana Katalog:** `~/pdf.ornekleri/katalog.md`
+- **Kırmızı Çizgiler (Anti-AI):** `~/pdf.ornekleri/anti-ai-kurallar.md`
+- **Varsayılan PDF Çıktı Klasörü:** `~/Documents/Antigravity-PDFs/` (Tüm üretilen nihai PDF'ler doğrudan bu görünür klasöre kaydedilir ve varsayılan görüntüleyicide açılır: Linux `xdg-open`, macOS `open`, Windows `Start-Process`.)
 
 ---
 
@@ -40,13 +40,13 @@ Bu yetenek, yapay zeka kokan (`ReportLab`/emoji/ucuz kutu) PDF'ler yerine **Tasa
 Kullanıcıya soru sorup bekletme! Doğrudan:
 1. Otonom seçiciyi çalıştır:
    ```bash
-   python3 /home/hunte-av/pdf.ornekleri/scripts/auto_selector.py "<kullanıcının konusu ve talebi>"
+   python3 ~/pdf.ornekleri/scripts/auto_selector.py "<kullanıcının konusu ve talebi>"
    ```
 2. Seçilen stilin yalnızca `dna.md` ve `tema.typ` dosyasını oku (`referans.png` görselini tekrar okuyup token harcama!).
 3. **"Kopyalama, İlham Al" Kuralı:** `tema.typ` dosyasını `#import` ederek kullanıcının içeriğine özel, özgün sayfa düzenini `.typ` olarak yaz. Asla emoji kullanma.
 4. Derleme motorunu çalıştır:
    ```bash
-   python3 /home/hunte-av/pdf.ornekleri/scripts/pdf_engine.py belge.typ cikti.pdf --mode <kalite|ucuz>
+   python3 ~/pdf.ornekleri/scripts/pdf_engine.py belge.typ cikti.pdf --mode <kalite|ucuz>
    ```
 5. Eğer `kalite` modundaysa oluşan `cikti-contact-sheet.png` görselini `view_file` ile **1 kez** kontrol et (taşma/kayma varsa maksimum 1 düzeltme turu yap) ve kullanıcıya neden o şablonu seçtiğini 1 cümleyle açıklayarak PDF'i teslim et.
 

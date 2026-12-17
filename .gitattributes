@@ -1,0 +1,27 @@
+# Cross-platform line ending normalization (Windows / macOS / Linux)
+* text=auto eol=lf
+
+# Shell & Unix scripts MUST stay LF (prevents \r errors on macOS/Linux/WSL/Git Bash)
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.typ text eol=lf
+
+# Windows native scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.woff2 binary

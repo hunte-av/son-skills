@@ -1,4 +1,4 @@
-#!/home/hunte-av/.local/share/doc-to-md-venv/bin/python
+#!/usr/bin/env python3
 """Token-efficient document-to-Markdown converter (pymupdf4llm + markitdown).
 
 Converts PDFs and Office documents (.docx, .pptx, .xlsx, .html, etc.) to clean

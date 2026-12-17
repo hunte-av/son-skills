@@ -38,7 +38,7 @@
 
 ## 5. Depo Benimseme Protokolü ("Bu depoyu benimse")
 - Kullanıcı herhangi bir cihazda "bu depoyu benimse", "repoyu kur" veya "ayarları geri yükle" dediğinde:
-  - `adopt-environment` yeteneğini veya `scripts/adopt.ps1` (Linux/Mac'te `scripts/adopt.sh`) scriptini çalıştır.
+  - `adopt-environment` yeteneğini veya Windows'ta `scripts/adopt.ps1` (`adopt.bat`), macOS/Linux'ta `scripts/adopt.sh` scriptini çalıştır.
   - Küresel kuralları (`~/.gemini/GEMINI.md`), tüm uzmanlık yeteneklerini (`~/.gemini/config/skills/`) ve eklentileri (`~/.gemini/config/plugins/`) anında kullanıcı ortamına uygula.
 
 ## 6. Otonom Anti-AI PDF Tasarım Kütüphanesi (`pdf.ornekleri`)
@@ -49,10 +49,10 @@
   - *Az / Hiç Şekilli:* `08-editorial-dergi`, `09-akademik-ieee-makale`, `10-ultra-minimal-not`
 - **"Kendin Seç" Otonom Modu**: Kullanıcı *"Özel PDF hazırla ve kendin seç"* (veya *"kendin seç"*) derse soru sorma; `python3 ~/pdf.ornekleri/scripts/auto_selector.py "<konu>"` ile konuyu ve görsel yoğunluğu analiz et, en uygun stili (`tema.typ` + `dna.md`) ve modu (`1: kalite` veya `2: ucuz`) seçip `python3 ~/pdf.ornekleri/scripts/pdf_engine.py` ile PDF'i üret.
 - **Soru Sorarak Seçim**: Kullanıcı sadece *"Özel PDF hazırla"* derse katalogdaki 10 stili ve önerini sunarak hangi stili ve hangi modu (`1: Kalite` / `2: Ucuz-İdarelik`) istediğini tek seferde sor.
-- **Varsayılan Çıktı Klasörü (MANDATORY)**: Üretilen tüm nihai PDF dosyaları gizli `.gemini` klasörü yerine doğrudan kullanıcı tarafından Dosyalar (Files) uygulamasından kolayca erişilebilen `~/Documents/Antigravity-PDFs/` klasörüne kaydedilir (veya derleme sonrası anında oraya kopyalanır) ve ardından `xdg-open` ile varsayılan PDF görüntüleyicide açılır.
+- **Varsayılan Çıktı Klasörü (MANDATORY)**: Üretilen tüm nihai PDF dosyaları gizli `.gemini` klasörü yerine doğrudan kullanıcı tarafından kolayca erişilebilen `~/Documents/Antigravity-PDFs/` (Windows: `%USERPROFILE%\Documents\Antigravity-PDFs\`) klasörüne kaydedilir (veya derleme sonrası anında oraya kopyalanır) ve ardından işletim sisteminin varsayılan PDF görüntüleyicisinde açılır (Linux: `xdg-open`, macOS: `open`, Windows: `Start-Process`).
 
 ## 7. Otomatik Skill Güvenlik Kapısı (NVIDIA SkillSpector) & AI Kod Güvenlik Analizi Protokolü (MANDATORY)
-- **Zorunlu Kurulum Öncesi Tarama (`skillspector`)**: Kullanıcı GitHub'dan veya dış kaynaktan herhangi bir yeni skill, plugin veya MCP kurmanı istediğinde, dosyaları `~/.gemini/config/skills/` veya sisteme kalıcı olarak eklemeden **önce** geçici bir klasöre klonla ve `~/.local/bin/skillspector` ile tara (`skill-inspector` yeteneğini kullan).
+- **Zorunlu Kurulum Öncesi Tarama (`skillspector`)**: Kullanıcı GitHub'dan veya dış kaynaktan herhangi bir yeni skill, plugin veya MCP kurmanı istediğinde, dosyaları `~/.gemini/config/skills/` veya sisteme kalıcı olarak eklemeden **önce** geçici bir klasöre klonla ve `skillspector` (Linux/macOS: `~/.local/bin/skillspector` veya `PATH`) ile tara (`skill-inspector` yeteneğini kullan).
   - Risk skorunu ve bulguları kullanıcıya raporla; kritik/yüksek zararlı bulgu varsa kurulumu durdurup kullanıcıdan açık onay al.
 - **Kod Yazarken Varsayılan Güvenlik**: Web, API, auth, veritabanı, dosya yükleme veya harici istek içeren kodlar yazarken `vibesec` yeteneğindeki güvenlik kurallarını uygula.
 - **"Güvenlik Analizi Yap" Protokolü**: Kullanıcı *"güvenlik analizi yap"*, *"güvenlik taraması yap"* veya *"kodumu güvenlik açısından incele"* dediğinde şu kurulu güvenlik yeteneklerini birlikte devreye al:
