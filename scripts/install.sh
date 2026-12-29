@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# One-line installer for macOS & Linux:
-#   curl -fsSL https://raw.githubusercontent.com/hunte-av/son-skills/main/scripts/install.sh | bash
+# Installer for macOS & Linux:
+#   git clone --depth 1 https://github.com/hunte-av/son-skills.git && bash son-skills/scripts/install.sh
 set -euo pipefail
 
 REPO_URL="https://github.com/hunte-av/son-skills.git"
